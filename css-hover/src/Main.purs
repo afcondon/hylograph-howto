@@ -27,7 +27,7 @@ circles =
     [ F.viewBox 0.0 0.0 400.0 100.0
     , F.style "max-width: 500px;"
     ]
-    [ forEach "dots" Circle dots _.color \d ->
+    [ forEach "dots" dots _.color \d ->
         elem Circle
           [ F.cx d.cx
           , F.cy 50.0

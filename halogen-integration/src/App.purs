@@ -89,7 +89,7 @@ barChart n =
       , staticNum "height" (maxHeight + 20.0)
       , staticStr "viewBox" ("0 0 " <> show totalWidth <> " " <> show (maxHeight + 20.0))
       ]
-      [ forEach "bars" Rect items show \i ->
+      [ forEach "bars" items show \i ->
           let
             h = maxHeight * toNumber i / toNumber n
             x = toNumber (i - 1) * (barWidth + gap)

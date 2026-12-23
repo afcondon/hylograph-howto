@@ -55,7 +55,7 @@ keyView =
       gap = 8.0
   in
     elem SVG [ F.viewBox 0.0 0.0 140.0 160.0, F.width 140.0, F.height 160.0 ]
-      [ forEach "key" Group categories _.name \cat ->
+      [ forEach "key" categories _.name \cat ->
           let y = 10.0 + Int.toNumber cat.idx * (swatchH + gap)
           in withBehaviors
               [ onCoordinatedHighlight
@@ -84,7 +84,7 @@ keyView =
 scatterView :: Tree
 scatterView =
   elem SVG [ F.viewBox 0.0 0.0 300.0 230.0, F.width 300.0, F.height 230.0 ]
-    [ forEach "scatter" Group dots _.id \d ->
+    [ forEach "scatter" dots _.id \d ->
         withBehaviors
           [ onCoordinatedHighlight
               { identify: d.category  -- identifies as category, not individual dot

@@ -40,7 +40,7 @@ circleGrid =
     ]
     -- Wrap all content in a <g class="zoom-group"> so zoom can target it
     [ elem Group [ staticStr "class" "zoom-group" ]
-        [ forEach "dots" Circle dots
+        [ forEach "dots" dots
             (\d -> show d.row <> "," <> show d.col)
             \d ->
               elem Circle

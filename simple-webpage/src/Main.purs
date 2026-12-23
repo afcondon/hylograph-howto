@@ -22,7 +22,7 @@ bars =
 chart :: Tree
 chart =
   elem SVG [ F.viewBox 0.0 0.0 300.0 130.0, F.style "max-width: 400px;" ]
-    [ forEach "bars" Group bars _.label \d ->
+    [ forEach "bars" bars _.label \d ->
         elem Group []
           [ elem Rect
               [ F.x d.x, F.y (100.0 - d.h), F.width 40.0, F.height d.h

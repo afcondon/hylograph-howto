@@ -39,7 +39,7 @@ chart =
     [ F.viewBox 0.0 0.0 w h, F.width w
     , F.style "max-width: 520px; font-family: system-ui, sans-serif;"
     ]
-    [ forEach "pts" Circle points _.label \pt ->
+    [ forEach "pts" points _.label \pt ->
         elem Circle
           [ F.cx (Scale.applyScale xS pt.x), F.cy (Scale.applyScale yS pt.y)
           , F.r 4.0, F.fill "#2563eb", F.fillOpacity "0.7"
@@ -49,7 +49,7 @@ chart =
         [ F.x1 ml, F.y1 bY, F.x2 (ml + pw), F.y2 bY
         , F.stroke "#333", F.strokeWidth 1.0
         ] []
-    , forEach "xTicks" Group xT show \tv ->
+    , forEach "xTicks" xT show \tv ->
         let px = Scale.applyScale xS tv in
         elem Group []
           [ elem Line
@@ -67,7 +67,7 @@ chart =
         [ F.x1 ml, F.y1 mt, F.x2 ml, F.y2 (mt + ph)
         , F.stroke "#333", F.strokeWidth 1.0
         ] []
-    , forEach "yTicks" Group yT show \tv ->
+    , forEach "yTicks" yT show \tv ->
         let py = Scale.applyScale yS tv in
         elem Group []
           [ elem Line

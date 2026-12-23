@@ -39,7 +39,7 @@ planets =
 view :: Tree
 view =
   elem SVG [ F.viewBox 0.0 0.0 640.0 240.0, F.width 640.0, F.height 240.0 ]
-    [ forEach "planets" Group planets _.name \d ->
+    [ forEach "planets" planets _.name \d ->
         withBehaviors
           [ onCoordinatedHighlightWithTooltip
               { identify: d.name

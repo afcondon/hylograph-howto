@@ -52,7 +52,7 @@ letterChart letters =
   in
     elem SVG
       [ F.viewBox 0.0 0.0 500.0 300.0, F.width 500.0, F.height 300.0 ]
-      [ forEachWithGUP "letters" Text letters _.letter
+      [ forEachWithGUP "letters" letters _.letter
           (\d -> elem Text
             [ F.x (startX + toNumber d.index * spacing)
             , F.y centerY

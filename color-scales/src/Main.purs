@@ -31,7 +31,7 @@ colorScales w =
 
     -- Helper: one horizontal gradient bar via thin rects
     gradientBar name yPos interp =
-      forEach name Rect indices (show <<< _.idx) \s ->
+      forEach name indices (show <<< _.idx) \s ->
         elem Rect
           [ F.x (Scale.applyScale xScale (toNumber s.idx)), F.y yPos
           , F.width stripW, F.height barH
@@ -45,7 +45,7 @@ colorScales w =
     ]
     [ gradientBar "viridis" y1 interpolateViridis
 
-    , forEach "ticks" Group ticks show \tv ->
+    , forEach "ticks" ticks show \tv ->
         let px = Scale.applyScale nScale tv in
         elem Group []
           [ elem Line
