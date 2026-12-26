@@ -12,5 +12,5 @@ package:
     platform: browser
 workspace:
   packageSet:
-    registry: 88.0.0
+    registry: 88.0.1
   extraPackages: {}
